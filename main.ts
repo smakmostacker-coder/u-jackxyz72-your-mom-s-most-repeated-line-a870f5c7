@@ -1,12 +1,13 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// Mechanism: one specific dinner-table rule only this mom enforces
-// (rice first, the chicken thigh is reserved for guests), then a second
-// beat with a counted consequence — all 14 plates, including father's —
-// so the catchphrase carries a scene, a number, and a price.
+// Mechanism: this mom, in the language she actually uses, calling her
+// son by name at the dinner table — rice first, the chicken thigh is
+// reserved for guests — then a second beat with a counted consequence:
+// all 14 plates tonight, including father's. One scene, one recurring
+// rule, one number, one price only this household pays.
 const ENTRY =
-  "Rice first — the chicken thigh is for guests; take it again and you're washing all 14 plates tonight, including your father's.";
+  "Dimas, nasi dulu — paha ayam itu buat tamu; ambil sekali lagi, malam ini kamu cuci 14 piring semuanya, termasuk punya Bapakmu — jangan cuma jawab 'iya, Bu'.";
 
 // The gate: /output/entry.txt must be UTF-8 text of 1 to 200 characters,
 // not only white space. The form checks below encode this line's shape:
@@ -26,8 +27,8 @@ function validate(line: string): void {
       `entry is ${line.length} characters, over the ${MAX_LENGTH} limit`,
     ],
     [line.includes("  "), "entry must not contain double spaces"],
-    [!line.includes("for guests"), "entry must keep the guests rule"],
-    [!/\d+ plates/.test(line), "entry must keep the counted plates"],
+    [!line.includes("buat tamu"), "entry must keep the guests rule"],
+    [!/\d+ piring/.test(line), "entry must keep the counted plates"],
     [!line.endsWith("."), "entry must end as one finished sentence"],
   ];
   for (const [violated, reason] of rules) {
